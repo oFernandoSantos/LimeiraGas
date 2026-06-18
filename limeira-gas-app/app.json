@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "Limeira Gás e Água",
+    "slug": "limeira-gas",
+    "scheme": "limeiragas",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/brand/limeira/icone-limeira-gas.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/brand/limeira/icone-limeira-gas.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0F172A"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.limeiragas.app"
+    },
+    "android": {
+      "package": "com.limeiragas.app",
+      "usesCleartextTraffic": true,
+      "adaptiveIcon": {
+        "backgroundColor": "#0F172A",
+        "foregroundImage": "./assets/brand/limeira/icone-limeira-gas.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/brand/limeira/icone-limeira-gas.png"
+    }
+  }
+}

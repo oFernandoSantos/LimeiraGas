@@ -1,0 +1,215 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  role         String   @default("atendente")
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+  messages     Message[]
+  stockMovements StockMovement[]
+
+  @@map("users")
+}
+
+model Campaign {
+  id            Int      @id @default(autoincrement())
+  name          String   @unique
+  scheduledDate String?  @map("scheduled_date")
+  sendTime      String?  @map("send_time")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@map("campaigns")
+}
+
+model Customer {
+  id                   Int       @id @default(autoincrement())
+  name                 String?
+  personName           String?   @map("person_name")
+  phoneOriginal        String?   @map("phone_original")
+  phoneNormalized      String    @unique @map("phone_normalized")
+  sources              String?
+  origin               String?
+  hasDelivery          Boolean   @default(false) @map("has_delivery")
+  mchatTag             String?   @map("mchat_tag")
+  readyWhatsapp        Boolean   @default(false) @map("ready_whatsapp")
+  score                Int       @default(0)
+  status               String    @default("nao_classificado")
+  priority             String    @default("baixa")
+  isRealClient         Boolean   @default(false) @map("is_real_client")
+  address              String?
+  addressClean         String?   @map("address_clean")
+  neighborhood         String?
+  city                 String?
+  notes                String?
+  campaignScheduled    String?   @map("campaign_scheduled")
+  campaignDispatched   Boolean   @default(false) @map("campaign_dispatched")
+  campaignDispatchedAt DateTime? @map("campaign_dispatched_at")
+  allowsMessages       Boolean   @default(false) @map("allows_messages")
+  optOut               Boolean   @default(false) @map("opt_out")
+  consentDate          DateTime? @map("consent_date")
+  consentSource        String?   @map("consent_source")
+  optOutDate           DateTime? @map("opt_out_date")
+  lastOrderDate        DateTime? @map("last_order_date")
+  nextContactDate      DateTime? @map("next_contact_date")
+  avgRepurchaseDays    Int?      @map("avg_repurchase_days")
+  topProduct           String?   @map("top_product")
+  lastInteractionAt    DateTime? @map("last_interaction_at")
+  lastChannel          String?   @map("last_channel")
+  createdAt            DateTime  @default(now()) @map("created_at")
+  updatedAt            DateTime  @updatedAt @map("updated_at")
+  orders               Order[]
+  messages             Message[]
+
+  @@map("customers")
+}
+
+model Order {
+  id            Int         @id @default(autoincrement())
+  customerId    Int         @map("customer_id")
+  productId     Int?        @map("product_id")
+  product       String
+  quantity      Int         @default(1)
+  totalAmount   Float?      @map("total_amount")
+  paymentMethod String?     @map("payment_method")
+  status        String      @default("recebido")
+  originChannel String?     @map("origin_channel")
+  notes         String?
+  stockDeducted Boolean     @default(false) @map("stock_deducted")
+  orderDate     DateTime    @default(now()) @map("order_date")
+  customer      Customer    @relation(fields: [customerId], references: [id])
+  productRef    Product?    @relation(fields: [productId], references: [id])
+  delivery      Delivery?
+  items         OrderItem[]
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id          Int      @id @default(autoincrement())
+  orderId     Int      @map("order_id")
+  productId   Int?     @map("product_id")
+  productName String   @map("product_name")
+  quantity    Int      @default(1)
+  unitPrice   Float    @default(0) @map("unit_price")
+  subtotal    Float    @default(0)
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product     Product? @relation(fields: [productId], references: [id])
+
+  @@index([orderId])
+  @@map("order_items")
+}
+
+model Delivery {
+  id          Int       @id @default(autoincrement())
+  orderId     Int       @unique @map("order_id")
+  status      String    @default("pendente")
+  driver      String?
+  notes       String?
+  departedAt  DateTime? @map("departed_at")
+  deliveredAt DateTime? @map("delivered_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  order       Order     @relation(fields: [orderId], references: [id])
+
+  @@map("deliveries")
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  description String?  @db.Text
+  category    String   @default("gas")
+  sku         String?  @unique
+  unit        String   @default("unidade")
+  salePrice   Float    @default(0) @map("sale_price")
+  cost        Float    @default(0)
+  stock       Int      @default(0)
+  minStock    Int      @default(5) @map("min_stock")
+  active      Boolean  @default(true)
+  notes       String?
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  orders      Order[]
+  orderItems  OrderItem[]
+  movements   StockMovement[]
+
+  @@map("products")
+}
+
+model StockMovement {
+  id            Int      @id @default(autoincrement())
+  productId     Int      @map("product_id")
+  movementType  String   @map("movement_type")
+  quantity      Int
+  previousStock Int      @map("previous_stock")
+  newStock      Int      @map("new_stock")
+  unitCost      Float?   @map("unit_cost")
+  reason        String?
+  referenceType String?  @map("reference_type")
+  referenceId   Int?     @map("reference_id")
+  userId        Int?     @map("user_id")
+  notes         String?  @db.Text
+  createdAt     DateTime @default(now()) @map("created_at")
+  product       Product  @relation(fields: [productId], references: [id])
+  user          User?    @relation(fields: [userId], references: [id])
+
+  @@index([productId, createdAt])
+  @@map("stock_movements")
+}
+
+model Message {
+  id         Int       @id @default(autoincrement())
+  customerId Int       @map("customer_id")
+  userId     Int?      @map("user_id")
+  channel    String    @default("whatsapp")
+  type       String    @default("recompra")
+  body       String    @db.Text
+  status     String    @default("sugerida")
+  sentAt     DateTime? @map("sent_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  customer   Customer  @relation(fields: [customerId], references: [id])
+  user       User?     @relation(fields: [userId], references: [id])
+
+  @@map("messages")
+}
+
+model AppSetting {
+  id        Int      @id @default(autoincrement())
+  key       String   @unique
+  value     String   @db.Text
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("app_settings")
+}
+
+model ImportJob {
+  id        Int      @id @default(autoincrement())
+  filename  String?
+  status    String   @default("pending")
+  report    String?  @db.Text
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("import_jobs")
+}
+
+model IntegrationLog {
+  id        Int      @id @default(autoincrement())
+  provider  String
+  status    String
+  message   String?  @db.Text
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("integration_logs")
+}

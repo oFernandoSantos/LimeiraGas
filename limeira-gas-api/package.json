@@ -1,0 +1,35 @@
+{
+  "name": "limeira-gas-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "build": "prisma generate",
+    "postinstall": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:push": "prisma db push",
+    "db:studio": "prisma studio",
+    "import:customers": "tsx scripts/import-customers.ts",
+    "migrate:campaigns": "tsx scripts/migrate-campaigns.ts",
+    "sync:campaigns": "tsx scripts/sync-campaign-registry.ts",
+    "pack:deploy": "powershell -ExecutionPolicy Bypass -File scripts/pack-deploy.ps1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.18",
+    "@types/express": "^5.0.2",
+    "@types/node": "^22.15.21",
+    "prisma": "^6.9.0",
+    "typescript": "^5.8.3"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.9.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "tsx": "^4.19.4"
+  }
+}

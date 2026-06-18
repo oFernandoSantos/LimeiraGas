@@ -1,0 +1,55 @@
+LimeiraGas — Entendimento da Planilha (Passo 3)
+==============================================
+
+Arquivo original: Planilha-Master-Lima.xlsx
+Backup seguro: backup/Planilha-Master-Lima-BACKUP.xlsx
+
+ABAS E SIGNIFICADO
+------------------
+
+1) Contatos
+   - Base bruta exportada da agenda (~24 mil linhas)
+   - Muita linha vazia, nome incompleto, telefone errado
+   - Status inicial no CRM: nao_classificado
+   - NAO usar para disparo em massa
+
+2) Contatos nome rua
+   - Pessoas/enderecos que JA TIVERAM ENTREGA
+   - Nome muitas vezes e o endereco, nao o nome da pessoa
+   - Score maior = cliente provavel
+   - Exemplo: "Rua das laranjeiras 435 Ap T5 bloco 2"
+
+3) enviar mensagem
+   - Contatos com tag do MChat (chat.maximizados.com.br)
+   - Tag usada na finalizacao de pedidos
+   - Lista curada (~845 contatos)
+
+4) Contato 13 digitos
+   - Telefones ja no formato correto para WhatsApp
+   - Formato: 55 + DDD + 9 + numero (13 digitos)
+   - Subconjunto de "Contatos nome rua"
+   - Prontos para campanha controlada (poucos por dia)
+
+REGRA DO TELEFONE
+-----------------
+
+Valido: 13 digitos -> 55 + DDD(2) + 9 + numero(8)
+
+12 digitos = falta o 9 depois do DDD:
+  554187985859  ->  5541987985859
+
+O script limpar_base.py corrige isso automaticamente.
+
+PRIORIDADE DE CONFIANCA
+-----------------------
+
+Alta:   Contato 13 digitos + enviar mensagem
+Media:  Contatos nome rua
+Baixa:  Contatos (base bruta)
+
+ARQUIVOS GERADOS PELA LIMPEZA
+-----------------------------
+
+data/base-unificada.csv      -> base limpa para o CRM
+data/contatos-invalidos.csv  -> telefones que nao deram para corrigir
+data/relatorio-limpeza.txt   -> numeros e resumo da limpeza

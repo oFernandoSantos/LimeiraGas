@@ -1,0 +1,34 @@
+RELATORIO ENDERECOS — LimeiraGas
+Total contatos: 24125
+Com endereco_limpo: 5358
+So endereco (sem nome pessoa): 4214
+Com nome_pessoa: 11460
+Sem logradouro: 18767
+
+ARQUIVO CONSULTA: data/consulta-enderecos.xlsx
+  Aba 1: Consulta Enderecos
+  Aba 2: So Rua Sem Pessoa
+  Aba 3: Com Nome e Endereco
+  Aba 4: Base Completa
+
+=== AMOSTRA ===
+  pessoa=(vazio) | Rua Socrates 24 Pega, Colombo-PR
+  pessoa=(vazio) | Rua São João Batista 533 G, Colombo-PR
+  pessoa=(vazio) | Rua Yara 98, Colombo-PR
+  pessoa=(vazio) | Rua João pinto Martins 225, Colombo-PR
+  pessoa=(vazio) | Rua delegado Miguel Zacarias* 65 AP 12 Bl 4, Colombo-PR
+  pessoa=(vazio) | Rua:* Rua Neriman Nezetli, 598, Colombo-PR
+  pessoa=(vazio) | Rua Porto Rico, 221, Colombo-PR
+  pessoa=(vazio) | Rua do piqui 372.bairro São dimas, Colombo-PR
+  pessoa=(vazio) | Rua campo largo 692, Colombo-PR
+  pessoa=(vazio) | Rua Copérnico 26 barbearia, Colombo-PR
+  pessoa=(vazio) | Rua Felipe sopa 104, Colombo-PR
+  pessoa=(vazio) | Rua Inácio scrok 371, Colombo-PR
+  pessoa=(vazio) | Rua José Tomacheski 768, Colombo-PR
+  pessoa=(vazio) | Rua João Pinto Martins 370, Colombo-PR
+  pessoa=(vazio) | rua campo do tenente 1502, Colombo-PR
+  pessoa=(vazio) | rua José Antônio Gonçalves 404, Colombo-PR
+  pessoa=(vazio) | Rua princesa Isabel 1942, Colombo-PR
+  pessoa=Fabiola Brito | Rua Antenor lazarine butiatumirin rua 17 Águas fervida, Colombo-PR
+  pessoa=(vazio) | Rua buenos Aires 391, Colombo-PR
+  pessoa=(vazio) | Rua do ipê 1138, Colombo-PR

@@ -1,0 +1,45 @@
+RELATORIO DE LIMPEZA — LimeiraGas
+Gerado em: 17/06/2026 11:21
+Arquivo origem: Planilha-Master-Lima.xlsx
+
+=== RESUMO ===
+Contatos validos unicos: 24125
+Contatos invalidos: 274
+Duplicados mesclados: 0
+Telefones corrigidos 12->13 digitos: 5088
+Linhas vazias ignoradas: 3745
+
+=== POR STATUS ===
+  nao_classificado: 16861
+  cliente_provavel: 5635
+  cliente_confirmado: 1629
+
+=== POR FONTE (pode repetir contato) ===
+  contatos: 20629
+  contatos_nome_rua: 2651
+  contato_13_digitos: 1629
+  enviar_mensagem: 845
+
+=== FLAGS ===
+  com_entrega: 2651
+  pronto_wpp: 1629
+
+=== AMOSTRA TOP 10 SCORE ===
+  score=30 | Yara 98 | 5544984629230 | cliente_provavel | contatos
+  score=30 | Socrates 24 Pega | 5544991365664 | cliente_provavel | contatos
+  score=30 | São João Batista 533 G | 5544988244661 | cliente_provavel | contatos
+  score=25 | Ruan senter da Fonseca | 5541997630515 | cliente_confirmado | contato_13_digitos,contatos_nome_rua
+  score=25 | Rua Paschoa Lazarotto Toniolo, 709, Colombo, 83405 | 5570983405760 | cliente_confirmado | contato_13_digitos,contatos_nome_rua
+  score=25 | Rua Antonino Teixeira, 4558 - Santa Cândida, Curit | 5558982630470 | cliente_confirmado | contato_13_digitos,contatos_nome_rua
+  score=25 | Rua tunisia 240 casa | 5541984701417 | cliente_confirmado | contato_13_digitos,contatos_nome_rua
+  score=25 | Rua travessa Franklin 271 Taxa 5 | 5541997664575 | cliente_confirmado | contato_13_digitos,contatos_nome_rua
+  score=25 | Rua Teixeira de Lara 151 | 5541997747970 | cliente_confirmado | contato_13_digitos,contatos_nome_rua
+  score=25 | Rua tailandia 312 Taxa 5 | 5541992620113 | cliente_confirmado | contato_13_digitos,contatos_nome_rua
+
+=== PROXIMO PASSO ===
+1. Abrir data/base-unificada.csv no Excel
+2. Conferir 20-30 linhas aleatorias
+3. Ver contatos-invalidos.csv se houver telefones estranhos
+4. Quando aprovar, seguir para CRM local (Passo 6)
+
+IMPORTANTE: allows_messages = nao para todos. So marcar sim com opt-in real.
